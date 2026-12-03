@@ -1,4 +1,4 @@
-# pyaedessim
+# pyaedessim <img src="docs/logo.png" align="right" height="139" alt="pyaedessim logo" />
 
 Versione Python migliorata di **[rAedesSim](https://github.com/alfcrisci/rAedesSim)**
 (Crisci et al., CNR-IBIMET / ASL2 Lucca — progetto REDLAV), per la simulazione
