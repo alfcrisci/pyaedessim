@@ -13,6 +13,9 @@ numerico diretto con l'implementazione R.
 
 Stato: **funzionante**, in corso di calibrazione/validazione contro l'originale R.
 
+📖 **Manuale d'uso**: [`docs/manuale_uso.md`](docs/manuale_uso.md)
+(versione Word: [`docs/pyaedessim_manuale_uso.docx`](docs/pyaedessim_manuale_uso.docx))
+
 ## Cosa gira già, end-to-end
 
 ```bash
@@ -220,6 +223,28 @@ Ho già verificato la meccanica di caricamento/esecuzione di questo script
 con dati fittizi (senza R): gira senza errori end-to-end. Manca solo che tu
 lanci `run_r_reference.R` per avere i numeri veri da confrontare.
 
+## Dati di esempio: Bologna 2001-2026
+
+Nella cartella `data/` ci sono le serie giornaliere di Bologna
+(1 gennaio 2001 – 23 agosto 2026, 9366 giorni), in due formati:
+
+| File | Contenuto |
+|------|-----------|
+| `temperature_bologna.xlsx` / `.rds` | `Data`, `Temperatura media`, `Temperatura massima`, `Temperatura minima` (°C), `Stagione` |
+| `precipitazioni_bologna.xlsx` / `.rds` | `Data`, `Precipitazioni (mm)`, `Stagione` |
+
+Gli `.rds` sono `data.frame` R nativi (`Data` di classe `Date`, `Stagione`
+factor), pronti per l'uso con rAedesSim:
+
+```r
+tbo <- readRDS("data/temperature_bologna.rds")
+pbo <- readRDS("data/precipitazioni_bologna.rds")
+```
+
+In Python: `pd.read_excel("data/temperature_bologna.xlsx")`, oppure
+`PYTHONPATH=. python3 scripts/run_bologna_1_4L_shade.py` per la simulazione
+completa (contenitore 1.4 L in ombra; output in `outputs/`).
+
 ## Struttura del pacchetto
 
 ```
@@ -240,7 +265,13 @@ scripts/
 └── demo_synthetic.py     # esempio end-to-end con dati sintetici
 tests/
 └── test_rates.py       # test di base sulle funzioni pure
+data/                   # serie meteo Bologna 2001-2026 (xlsx + rds)
+docs/                   # manuale d'uso (md + docx)
 ```
+
+## Licenza
+
+Distribuito con licenza **GNU General Public License v3.0** — vedi [`LICENSE`](LICENSE).
 
 ## Prossimi passi consigliati
 

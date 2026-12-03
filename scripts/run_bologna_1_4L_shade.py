@@ -6,14 +6,19 @@ Modello acqua: DampedShadeWaterModel (media mobile esponenziale + offset
 negativo), in attesa del GAM R esportato (vedi scripts/export_r_models.R).
 """
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
 import pyaedessim as pa
 from pyaedessim.watermodel import DampedShadeWaterModel
 
-INPUT_XLSX = "/mnt/user-data/uploads/temperature_bologna.xlsx"
-OUT_CSV = "/mnt/user-data/outputs/bologna_1.4L_ombra_simulazione.csv"
+ROOT = Path(__file__).resolve().parent.parent
+INPUT_XLSX = ROOT / "data" / "temperature_bologna.xlsx"
+PREC_XLSX = ROOT / "data" / "precipitazioni_bologna.xlsx"
+OUT_DIR = ROOT / "outputs"
+OUT_CSV = OUT_DIR / "bologna_1.4L_ombra_simulazione.csv"
 
 LAT, LON, ELEV = 44.4949, 11.3426, 54  # Bologna
 
@@ -29,7 +34,10 @@ def main() -> None:
         }
     )
     df["rhum"] = np.nan  # non disponibile: fallback automatico a 60% (non usato di default)
-    df["prec"] = np.nan  # non disponibile: non usato dal core della dinamica
+    prec = pd.read_excel(PREC_XLSX).rename(
+        columns={"Data": "dates", "Precipitazioni (mm)": "prec"}
+    )[["dates", "prec"]]
+    df = df.merge(prec, on="dates", how="left")  # pioggia reale (non usata dal core senza water_balance)
 
     meteo = pa.MeteoData.from_dataframe(
         df, station_name="Bologna", lat=LAT, lon=LON, elevation=ELEV
@@ -65,6 +73,7 @@ def main() -> None:
         id_sim="bologna_1.4L_ombra_2001_2026",
     )
 
+    OUT_DIR.mkdir(exist_ok=True)
     result.ts_population.to_csv(OUT_CSV)
     print(f"Salvato: {OUT_CSV}")
     print(result.ts_population.describe())
@@ -76,7 +85,7 @@ def main() -> None:
     peak_per_year.columns = ["picco_adulti", "data_picco"]
     print("\nPicco annuale di adulti (indicativo, parametri non calibrati):")
     print(peak_per_year)
-    peak_per_year.to_csv("/mnt/user-data/outputs/bologna_picchi_annuali.csv")
+    peak_per_year.to_csv(OUT_DIR / "bologna_picchi_annuali.csv")
 
 
 if __name__ == "__main__":
