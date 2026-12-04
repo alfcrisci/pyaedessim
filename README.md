@@ -1,5 +1,7 @@
 # pyaedessim <img src="docs/logo.png" align="right" height="139" alt="pyaedessim logo" />
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24776787.svg)](https://doi.org/10.5281/zenodo.24776787)
+
 Versione Python migliorata di **[rAedesSim](https://github.com/alfcrisci/rAedesSim)**
 (Crisci et al., CNR-IBIMET / ASL2 Lucca — progetto REDLAV), per la simulazione
 della dinamica di popolazione di *Aedes albopictus* a partire da dati
